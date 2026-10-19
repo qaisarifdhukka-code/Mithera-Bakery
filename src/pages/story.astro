@@ -31,6 +31,7 @@ const safeData = storyData || {
   frenchConnectionText: "Alongside our traditional offerings, we embrace the meticulous world of patisserie. From perfectly laminated, buttery croissants to artisanal breads, our bakery items are crafted fresh every morning using classic French techniques.",
   frenchConnectionButtonText: "Discover Fresh Bakes",
   frenchConnectionButtonLink: "/shop?category=Bakery+Items",
+  quoteTagline: "The Mithera Promise",
   quoteText: "\"We don't just bake; we craft memories. Every box that leaves Mithera carries a piece of our heart and the warmth of a thousand celebrations.\"",
   quoteAttribution: "The Mithera Family · Mumbai"
 };
@@ -200,18 +201,41 @@ const philosophyIcons = [Leaf, HeartHandshake, Sparkles, ChefHat];
       </div>
     </section>
 
-    {/* Large Quote / Manifesto Section */}
-    <section class="py-20 lg:py-28 relative bg-cream">
-      <div class="container relative z-10 text-center max-w-4xl mx-auto px-4 reveal">
-        <ChefHat className="w-10 h-10 text-brand-warm mx-auto mb-6 opacity-70" strokeWidth={1.2} />
-        <blockquote class="font-heading text-[26px] sm:text-[36px] lg:text-[44px] leading-[1.32] text-brand-dark font-normal m-0 max-w-3xl mx-auto">
-          <span class="font-serif text-brand-warm text-[44px] sm:text-[64px] lg:text-[80px] leading-none inline-block align-top mr-1 select-none -translate-y-1 sm:-translate-y-2">“</span>
-          <span>{cleanQuote}</span>
-          <span class="font-serif text-brand-warm text-[44px] sm:text-[64px] lg:text-[80px] leading-none inline-block align-bottom ml-1 select-none translate-y-1 sm:translate-y-2">”</span>
-        </blockquote>
-        <p class="font-body text-[11px] sm:text-[12px] font-semibold tracking-[0.25em] text-brand-warm uppercase mt-8">
-          {safeData.quoteAttribution || "The Mithera Family · Mumbai"}
-        </p>
+    {/* Large Quote / Manifesto Section - Pinned Label Card Style */}
+    <section class="py-16 sm:py-20 lg:py-24 relative bg-cream">
+      <div class="container relative z-10 px-4 reveal">
+        <div class="max-w-4xl mx-auto relative bg-[#FAF5F0] rounded-[24px] sm:rounded-[36px] border border-[#8C6A4A]/25 p-7 sm:p-12 lg:p-16 text-center shadow-[0_16px_40px_rgba(58,36,26,0.06)] overflow-hidden">
+          
+          {/* Decorative Framing Inset */}
+          <div class="absolute inset-2 sm:inset-3 rounded-[18px] sm:rounded-[28px] border border-[#8C6A4A]/10 pointer-events-none"></div>
+
+          {/* Top Pinned Artisan Label Badge */}
+          <div class="inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white border border-[#8C6A4A]/25 shadow-sm text-[#8C6A4A] mb-6 sm:mb-8 mx-auto relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D3AA5B]"></span>
+            <ChefHat className="w-4 h-4 text-[#8C6A4A]" strokeWidth={1.5} />
+            <span class="font-body text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase">
+              {safeData.quoteTagline || "The Mithera Promise"}
+            </span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D3AA5B]"></span>
+          </div>
+
+          {/* Quote Body */}
+          <blockquote class="font-heading text-[22px] sm:text-[30px] lg:text-[38px] leading-[1.38] text-brand-dark font-normal m-0 max-w-3xl mx-auto relative z-10 px-2 sm:px-4">
+            <span class="font-serif text-[#D3AA5B] text-[34px] sm:text-[50px] lg:text-[64px] leading-none inline-block align-top mr-1 select-none -translate-y-1 sm:-translate-y-2">“</span>
+            <span>{cleanQuote}</span>
+            <span class="font-serif text-[#D3AA5B] text-[34px] sm:text-[50px] lg:text-[64px] leading-none inline-block align-bottom ml-1 select-none translate-y-1 sm:translate-y-2">”</span>
+          </blockquote>
+
+          {/* Attribution & Divider */}
+          <div class="flex items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-10 relative z-10">
+            <div class="w-8 sm:w-12 h-[1px] bg-[#8C6A4A]/30"></div>
+            <p class="font-body text-[11px] sm:text-[12px] font-semibold tracking-[0.25em] text-[#8C6A4A] uppercase m-0">
+              {safeData.quoteAttribution || "The Mithera Family · Mumbai"}
+            </p>
+            <div class="w-8 sm:w-12 h-[1px] bg-[#8C6A4A]/30"></div>
+          </div>
+
+        </div>
       </div>
     </section>
 

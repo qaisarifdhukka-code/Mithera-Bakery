@@ -270,6 +270,30 @@ async function seed() {
             rating: '5.0',
             loc: 'Mumbai',
             text: 'Freshly prepared everyday! You can genuinely taste the premium quality nuts, real saffron, and purity. Their customer service on WhatsApp is also extremely responsive.'
+          },
+          {
+            _key: 'rev-5',
+            author: 'Dr. Meera Joshi',
+            avatar: 'M',
+            rating: '5.0',
+            loc: 'Malabar Hill, Mumbai',
+            text: 'The sugar-free Malai Barfi and pistachio sweets for my diabetic parents were a revelation. Truly authentic traditional taste without compromise on pure cow ghee.'
+          },
+          {
+            _key: 'rev-6',
+            author: 'Vikram Singhania',
+            avatar: 'V',
+            rating: '5.0',
+            loc: 'Bandra West, Mumbai',
+            text: 'Mithera\'s French croissants and Almond Biscotti paired with their signature sweets made our anniversary hamper unforgettable. Unbeatable luxury packaging.'
+          },
+          {
+            _key: 'rev-7',
+            author: 'Sneha Patel',
+            avatar: 'S',
+            rating: '5.0',
+            loc: 'Juhu, Mumbai',
+            text: 'Ordered 50 gift boxes for my sister\'s wedding. Every guest complimented the freshness of the Motichoor Ladoos and Karachi Halwa. 5-star experience from start to finish!'
           }
         ]
       },
@@ -278,6 +302,7 @@ async function seed() {
         tagline: 'Follow Us @mitherasweet',
         title: 'Fresh From Our Kitchen',
         subtitle: 'Watch our master halwais and pastry chefs craft happiness every morning.',
+        buttonText: 'Visit Instagram Profile',
         instagramUrl: 'https://www.instagram.com/mitherasweet',
         videos: [
           {

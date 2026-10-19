@@ -112,6 +112,7 @@ export const homePageSchema = {
         { name: 'tagline', title: 'Tagline', type: 'string', initialValue: 'Follow Us @mitherasweet' },
         { name: 'title', title: 'Heading', type: 'string', initialValue: 'Fresh From Our Kitchen' },
         { name: 'subtitle', title: 'Subtitle', type: 'string', initialValue: 'Catch glimpses of our artisan sweet making, kitchen crafts and celebrations.' },
+        { name: 'buttonText', title: 'Button Text', type: 'string', initialValue: 'Visit Instagram Profile' },
         { name: 'instagramUrl', title: 'Instagram Profile Link', type: 'string', initialValue: 'https://www.instagram.com/mitherasweet' },
         {
           name: 'videos',

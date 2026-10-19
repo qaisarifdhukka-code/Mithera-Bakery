@@ -54,6 +54,7 @@ export const storyPageSchema = {
     { name: 'frenchConnectionButtonLink', title: 'French Connection Button Link', type: 'string', initialValue: '/shop?category=Bakery+Items' },
 
     // Quote / Manifesto Section
+    { name: 'quoteTagline', title: 'Quote Label / Tagline (e.g. The Mithera Promise)', type: 'string', initialValue: 'The Mithera Promise' },
     { name: 'quoteText', title: 'Quote / Manifesto Text', type: 'text', rows: 3 },
     { name: 'quoteAttribution', title: 'Quote Attribution / Byline (e.g. The Mithera Family · Mumbai)', type: 'string', initialValue: 'The Mithera Family · Mumbai' },
 

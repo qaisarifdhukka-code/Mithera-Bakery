@@ -23,6 +23,7 @@ interface SocialVideoSectionProps {
     tagline?: string;
     title?: string;
     subtitle?: string;
+    buttonText?: string;
     instagramUrl?: string;
     videos?: VideoItem[];
   };
@@ -32,6 +33,7 @@ export default function SocialVideoSection({ data }: SocialVideoSectionProps) {
   const tagline = data?.tagline || 'Follow Us @mitherasweet';
   const title = data?.title || 'Fresh From Our Kitchen';
   const subtitle = data?.subtitle || 'Watch our master halwais and pastry chefs craft happiness daily in Kandivali, Mumbai.';
+  const buttonText = data?.buttonText || 'Visit Instagram Profile';
   const instagramUrl = data?.instagramUrl || 'https://www.instagram.com/mitherasweet';
 
   const defaultReels = [
@@ -68,29 +70,17 @@ export default function SocialVideoSection({ data }: SocialVideoSectionProps) {
       <div className="container px-4 lg:px-[40px]">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 reveal">
-          <div>
-            <div className="inline-flex items-center gap-2 text-[#8C6A4A] mb-2 font-body text-xs font-semibold tracking-[0.2em] uppercase">
-              <InstagramIcon className="w-3.5 h-3.5" />
-              <span>{tagline}</span>
-            </div>
-            <h2 className="font-heading text-[28px] sm:text-[34px] lg:text-[42px] font-medium text-[#3A241A] leading-tight mb-2">
-              {title}
-            </h2>
-            <p className="font-body text-[14px] text-[#6D5E54] max-w-xl">
-              {subtitle}
-            </p>
+        <div className="mb-8 lg:mb-10 reveal">
+          <div className="inline-flex items-center gap-2 text-[#8C6A4A] mb-2 font-body text-xs font-semibold tracking-[0.2em] uppercase">
+            <InstagramIcon className="w-3.5 h-3.5" />
+            <span>{tagline}</span>
           </div>
-
-          <a
-            href={instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="self-start md:self-end inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#3A241A] text-[#3A241A] hover:bg-[#3A241A] hover:text-white transition-all font-body text-xs font-semibold shadow-sm no-underline"
-          >
-            <span>Visit Instagram Profile</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
+          <h2 className="font-heading text-[28px] sm:text-[34px] lg:text-[42px] font-medium text-[#3A241A] leading-tight mb-2">
+            {title}
+          </h2>
+          <p className="font-body text-[14px] text-[#6D5E54] max-w-xl">
+            {subtitle}
+          </p>
         </div>
 
         {/* Video Reel Cards Grid */}
@@ -143,6 +133,20 @@ export default function SocialVideoSection({ data }: SocialVideoSectionProps) {
               </a>
             );
           })}
+        </div>
+
+        {/* Bottom Instagram Profile CTA Button */}
+        <div className="mt-8 lg:mt-10 flex justify-center text-center reveal">
+          <a
+            href={instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full border border-[#3A241A] bg-white text-[#3A241A] hover:bg-[#3A241A] hover:text-white transition-all duration-300 font-body text-xs sm:text-[13px] font-semibold shadow-sm hover:shadow-md hover:-translate-y-0.5 no-underline group"
+          >
+            <InstagramIcon className="w-4 h-4 text-[#8C6A4A] group-hover:text-[#E5C37A] transition-colors" />
+            <span>{buttonText}</span>
+            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+          </a>
         </div>
 
       </div>
