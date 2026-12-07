@@ -29,6 +29,8 @@ Thumbs.db
 *.rar
 public/Mithera _ Box Images/
 public/Mithera _ PLate Images/
+public/Mithera _ Gift Pack/
+public/WebSite _ Banners/
 
 # local agent / tooling config
 anti-slop/
