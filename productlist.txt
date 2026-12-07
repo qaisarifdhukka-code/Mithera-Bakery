@@ -1,0 +1,103 @@
+Product details
+Kaju Sweets 
+Kaju katli 1Kg -1000 _500_250
+Kesar katli - 1kg -1100_550_275
+Anjeer katli - 1kg -1200_600_300
+Kaju Roll - 1kg -1000_500_250
+Pista Roll - 1kg -1000_500_250
+Sugar - free Roll -1200_600_300
+
+Malai Sweets 
+Kalakand Sweets 1kg -680_340_170
+Mango malai sweets 1kg -680_340_170
+Butter scotch malai 1kg -680_340_170
+Kaju malai sweets 1kg -680_340_170
+Pista malai sweets 1kg -680_340_170
+Pineapple malai sweets 1kg -680_340_170
+
+Barfi Sweets
+White Tiranga Fruit Sweets -1kg -650_325_162
+Barfi Pista Fruit Barfi Sweets -1kg -650_325_162
+Mango Fruit Barfi Sweets -1kg
+-650_325_162
+
+Mawa sweets
+Mawa slice roll sweets -1kg -650_325_162
+Pista Mawa slice roll sweets - -1kg -650_325_162
+Chocolate Mawa slice roll sweets - -1kg -650_325_162
+Fancy Mawa sweets - 1 kg -650_325_162
+
+Peda sweets 
+White peda - 1kg -580_290_145
+Kesar peda - 1kg -580_290_145
+
+Laddu 
+Methi laddu 1kg -600_300_150
+Dink Laddu 1 kg -500_250_125
+Motichoor laddu -1kg -280_140_70
+
+Halwa 
+Dry fruit halwa -1kg -800_400_200
+Anzeer Dryfruit halwa -1kg -800_400_200
+Dudhi halwa - 1kg -300_150_75
+Pista Karachi halwa - 1kg -400_200_100
+Badam Karachi halwa - 1kg-500_250_125
+Anjeer karachi halwa - 1kg -580_290_145
+Pineapple Karachi halwa - 1kg -500_250_125
+Asan Karachi halwa - 1kg -300_150_70
+
+Bengali Sweets 
+Kala jamun - 25 1 pic 
+Gulab jamun - 25 1 pic 
+Rasmalai - 40 1 pic
+Rasgulla-25 1 pic
+Cham cham-35 1 pic 
+
+Other sweets
+Aflatoon - desi ghee dryfruits -1kg 550_275_137
+Aflatoon - kaju ghee dryfruits 1kg -450_225_112
+Aflatoon - kaju kani 1kg -320_160_80
+Aflatoon Regular - 1kg -300_150_75
+Khopra Nakhatai - 1kg -300_150_75
+Rava til Nankhatai - 1kg -240_140_70
+Rava meda Nankhatai - 1kg -220_110_55
+Meda double Nankhatai - 1kg -180_90_45
+Rava Nankhatai - 1kg - 150_75_37
+Mawa Singoli (Khwaja) - 1kg - 300_150_75
+
+Farsan 
+Sev -1 kg -220_110_55
+Apna mix (Chatpata Mix) --1 kg -220_110_55
+Navratna mix --1 kg -220_110_55
+Papdi -1 kg -220_110_55
+Kachori - 1 kg-240_120_60
+Bhakarwadi - 1 kg-240_120_60
+Shakarpara - 1 kg-240_120_60
+Golden mix (Khtta Meetha )- 1kg-240_120_60
+Sada mix - 1 kg-240_120_60
+Garlic mix - 1 kg-240_120_60
+Schezwan stick -1 kg-240_120_60
+Farali chewda - 1kg -380_190_95
+
+Coockies 
+Shrewsbury coockies -1kg -460_230_115
+Kaju macroom coockies -1kg -460_230_115
+Dry fruits coockies -1kg -460_230_115
+Honey coockies -1kg -460_230_115
+Anjeer coockies -1kg -460_230_115
+Almonds coockies -1kg -400_200_100
+Butter cookies -1kg -400_200_100
+Chocolate coockies --1kg -400_200_100
+Elaichi coockies -1kg -400_200_100
+Fruit coockies --1kg -400_200_100
+Jeera coockies -1kg -360_180_90
+Royal coockies -1kg -400_200_100
+Ajwain coockies --1kg -360_180_90
+Pista coockies -1kg -400_200_100
+Maska chaska coockies -1kg -460_230_115
+Til macroom coockies -1kg -400_200_100
+Double coockies - 1kg -360_180_90
+Choco chips coockies -1kg -400_200_100
+Jam coockies - 1kg -360_180_90
+Almonds macroom coockies -1kg -360_180_90
+Coconut macroom coockies - 1kg -360_180_90

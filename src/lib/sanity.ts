@@ -18,3 +18,12 @@ export function urlFor(source: any) {
   // Otherwise build a URL from the Sanity image reference
   return builder.image(source).auto('format').url();
 }
+
+// Deterministic numeric ID from slug/id so Wishlist & Cart match across all pages
+export function getStableProductId(key: string): number {
+  let hash = 0;
+  for (let i = 0; i < key.length; i++) {
+    hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0;
+  }
+  return Math.abs(hash) || 1;
+}

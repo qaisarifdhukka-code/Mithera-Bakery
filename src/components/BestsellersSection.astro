@@ -3,23 +3,24 @@ import { ArrowRight, Star } from 'lucide-react';
 
 import AddToCartButton from './react/AddToCartButton';
 import WishlistButton from './react/WishlistButton';
-import { sanityClient, urlFor } from '../lib/sanity';
+import { sanityClient, urlFor, getStableProductId } from '../lib/sanity';
 
 const { data } = Astro.props;
 
 const rawProducts = await sanityClient.fetch(`
   *[_type == "product"] | order(isBestseller desc, name asc)[0...10] {
-    _id, "slug": slug.current, name, price, rating, reviews, image, isBestseller
+    _id, "slug": slug.current, name, price, weight, rating, reviews, image, isBestseller
   }
 `);
-const products = rawProducts.map((p: any, i: number) => ({
-  id: i + 1,
+const products = rawProducts.map((p: any) => ({
+  id: getStableProductId(p.slug || p._id),
   slug: p.slug,
   name: p.name,
   price: p.price,
+  weight: p.weight || '500 g',
   rating: p.rating,
   reviews: p.reviews,
-  image: urlFor(p.image),
+  image: urlFor(p.image) || '/images/placeholder.png',
 }));
 ---
 

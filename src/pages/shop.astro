@@ -1,5 +1,5 @@
 ---
-import { sanityClient, urlFor } from '../lib/sanity';
+import { sanityClient, urlFor, getStableProductId } from '../lib/sanity';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from '../components/Footer.astro';
 import ShopFilter from '../components/react/ShopFilter';
@@ -20,16 +20,16 @@ const rawProducts = await sanityClient.fetch(`
   }
 `);
 
-const allProducts = rawProducts.map((p: any, index: number) => ({
-  id: index + 1,
+const allProducts = rawProducts.map((p: any) => ({
+  id: getStableProductId(p.slug || p._id),
   slug: p.slug,
   name: p.name,
   price: p.price,
   rating: p.rating,
   reviews: p.reviews,
-  image: urlFor(p.image),
+  image: urlFor(p.image) || '/images/placeholder.png',
   category: p.category,
-  weight: p.weight,
+  weight: p.weight || '500 g',
   ingredients: p.ingredients || [],
   description: p.description || '',
 }));

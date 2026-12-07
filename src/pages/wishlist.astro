@@ -1,20 +1,21 @@
 ---
-import { sanityClient, urlFor } from '../lib/sanity';
+import { sanityClient, urlFor, getStableProductId } from '../lib/sanity';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from '../components/Footer.astro';
 import WishlistGrid from '../components/react/WishlistGrid';
 
 const rawProducts = await sanityClient.fetch(`
-  *[_type == "product"] { _id, "slug": slug.current, name, price, rating, reviews, image, category }
+  *[_type == "product"] { _id, "slug": slug.current, name, price, weight, rating, reviews, image, category }
 `);
-const allProducts = rawProducts.map((p: any, i: number) => ({
-  id: i + 1,
+const allProducts = rawProducts.map((p: any) => ({
+  id: getStableProductId(p.slug || p._id),
   slug: p.slug,
   name: p.name,
   price: p.price,
+  weight: p.weight || '500 g',
   rating: p.rating,
   reviews: p.reviews,
-  image: urlFor(p.image),
+  image: urlFor(p.image) || '/images/placeholder.png',
   category: p.category,
 }));
 ---

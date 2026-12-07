@@ -8,7 +8,7 @@ import WishlistButton from '../../components/react/WishlistButton';
 import AddToCartButton from '../../components/react/AddToCartButton';
 
 export async function getStaticPaths() {
-  const { sanityClient, urlFor } = await import('../../lib/sanity');
+  const { sanityClient, urlFor, getStableProductId } = await import('../../lib/sanity');
   const rawProducts = await sanityClient.fetch(`
     *[_type == "product"] {
       _id,
@@ -21,6 +21,7 @@ export async function getStaticPaths() {
       images,
       category,
       weight,
+      variants[] { weight, price },
       ingredients,
       allergens,
       storageInstructions,
@@ -32,17 +33,18 @@ export async function getStaticPaths() {
     }
   `);
 
-  const formattedProducts = rawProducts.map((p: any, index: number) => ({
-    id: index + 1,
+  const formattedProducts = rawProducts.map((p: any) => ({
+    id: getStableProductId(p.slug || p._id),
     slug: p.slug,
     name: p.name,
     price: p.price,
     rating: p.rating || '',
     reviews: p.reviews || '',
-    image: urlFor(p.image),
-    gallery: (p.images || []).map((img: any) => urlFor(img)),
+    image: urlFor(p.image) || '/images/placeholder.png',
+    gallery: (p.images || []).map((img: any) => urlFor(img)).filter(Boolean),
     category: p.category,
-    weight: p.weight,
+    weight: p.weight || '500 g',
+    variants: p.variants || [],
     ingredients: p.ingredients || [],
     allergens: p.allergens || 'Contains dairy and tree nuts. Prepared in an artisan facility that also handles seeds and gluten.',
     storageInstructions: p.storageInstructions || 'Store in a cool, dry place away from direct sunlight. Once opened, keep in an airtight container and consume within 3-4 days for optimal freshness.',
@@ -54,9 +56,13 @@ export async function getStaticPaths() {
   }));
 
   return formattedProducts.map((product: any) => {
-    const relatedProducts = formattedProducts
-      .filter((p: any) => p.slug !== product.slug)
-      .slice(0, 4);
+    const relatedSameCat = formattedProducts.filter(
+      (p: any) => p.slug !== product.slug && p.category === product.category
+    );
+    const relatedOther = formattedProducts.filter(
+      (p: any) => p.slug !== product.slug && p.category !== product.category
+    );
+    const relatedProducts = [...relatedSameCat, ...relatedOther].slice(0, 4);
 
     return {
       params: { slug: product.slug },
@@ -128,6 +134,7 @@ const schemaJson = product.schemaJson || defaultSchema;
               </div>
             </div>
             <img 
+              id="main-product-image"
               src={product.image} 
               alt={product.name} 
               class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
@@ -136,14 +143,14 @@ const schemaJson = product.schemaJson || defaultSchema;
 
           {/* Optional Gallery Thumbnails */}
           {product.gallery && product.gallery.length > 0 && (
-            <div class="flex gap-3 mt-4 overflow-x-auto pb-2">
-              <div class="w-16 h-16 rounded-lg overflow-hidden border-2 border-brand-dark cursor-pointer shrink-0">
+            <div class="flex gap-3 mt-4 overflow-x-auto pb-2" id="product-gallery-thumbs">
+              <button type="button" data-src={product.image} class="gallery-thumb w-16 h-16 rounded-lg overflow-hidden border-2 border-brand-dark cursor-pointer shrink-0 p-0 bg-transparent">
                 <img src={product.image} alt={product.name} class="w-full h-full object-cover" />
-              </div>
+              </button>
               {product.gallery.map((thumb: string, idx: number) => (
-                <div class="w-16 h-16 rounded-lg overflow-hidden border border-brand-dark/20 cursor-pointer shrink-0 hover:border-brand-dark transition-colors">
+                <button type="button" data-src={thumb} class="gallery-thumb w-16 h-16 rounded-lg overflow-hidden border border-brand-dark/20 cursor-pointer shrink-0 hover:border-brand-dark transition-colors p-0 bg-transparent">
                   <img src={thumb} alt={`${product.name} shot ${idx + 1}`} class="w-full h-full object-cover" />
-                </div>
+                </button>
               ))}
             </div>
           )}
@@ -174,37 +181,20 @@ const schemaJson = product.schemaJson || defaultSchema;
                 </span>
               </div>
             )}
-
-            <div class="flex items-baseline gap-3 mt-2">
-              <p class="font-heading text-[30px] lg:text-[34px] text-[#3A241A] font-semibold">
-                {product.price}
-              </p>
-              <span class="font-body text-[12px] text-text-muted">Inclusive of all taxes</span>
-            </div>
           </div>
 
-          <div class="h-px w-full bg-brand-dark/10 my-4"></div>
+          {/* Interactive Price, Weight Selector, Add to Cart & WhatsApp CTA */}
+          <ProductActions client:load product={product} />
 
           {/* Description */}
-          <div class="mb-6">
-            <h2 class="font-heading text-[16px] font-semibold text-brand-dark mb-2">About this item</h2>
-            <p class="font-body text-[14px] lg:text-[15px] text-text-secondary leading-relaxed">
-              {product.description}
-            </p>
-          </div>
-
-          {/* Weight / Pack Size */}
-          <div class="mb-6">
-            <h3 class="font-body text-[13px] font-semibold text-brand-dark mb-2 uppercase tracking-wider">Weight / Size</h3>
-            <div class="flex flex-wrap gap-2.5">
-              <span class="px-4 py-2 border-2 border-brand-dark text-brand-dark rounded-lg font-body text-[13px] font-semibold bg-cream-light">
-                {product.weight}
-              </span>
+          {product.description && (
+            <div class="mb-6">
+              <h2 class="font-heading text-[16px] font-semibold text-brand-dark mb-2">About this item</h2>
+              <p class="font-body text-[14px] lg:text-[15px] text-text-secondary leading-relaxed">
+                {product.description}
+              </p>
             </div>
-          </div>
-
-          {/* Add to Cart / WhatsApp CTA actions */}
-          <ProductActions client:load product={product} />
+          )}
 
           {/* Trust Guarantees */}
           <div class="grid grid-cols-2 gap-3 bg-cream/60 p-4 rounded-xl border border-brand-warm/20 mb-8">
@@ -366,5 +356,20 @@ const schemaJson = product.schemaJson || defaultSchema;
       });
     }, { root: null, rootMargin: "0px", threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const mainImg = document.getElementById('main-product-image') as HTMLImageElement | null;
+    const thumbs = document.querySelectorAll('.gallery-thumb');
+    thumbs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextSrc = btn.getAttribute('data-src');
+        if (mainImg && nextSrc) mainImg.src = nextSrc;
+        thumbs.forEach(t => {
+          t.classList.remove('border-2', 'border-brand-dark');
+          t.classList.add('border', 'border-brand-dark/20');
+        });
+        btn.classList.remove('border', 'border-brand-dark/20');
+        btn.classList.add('border-2', 'border-brand-dark');
+      });
+    });
   });
 </script>

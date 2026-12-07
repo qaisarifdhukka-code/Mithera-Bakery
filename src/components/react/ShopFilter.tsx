@@ -1,17 +1,43 @@
 import React, { useState } from 'react';
 import { Star, Search, Filter } from 'lucide-react';
-import { categories } from '../../data/products';
 import WishlistButton from './WishlistButton';
 
+const SWEET_CATEGORIES = [
+  'Kaju Sweets',
+  'Malai Sweets',
+  'Barfi Sweets',
+  'Mawa Sweets',
+  'Peda Sweets',
+  'Laddu',
+  'Halwa',
+  'Bengali Sweets',
+  'Other Sweets',
+];
+
+const CATEGORY_ALIASES: Record<string, string> = {
+  'Cookies & Biscuits': 'Cookies',
+  'Puffs & Savouries': 'Farsan',
+  Namkeen: 'Farsan',
+  Ladu: 'Laddu',
+  "Halwa's": 'Halwa',
+  "Peda's": 'Peda Sweets',
+};
+
 export default function ShopFilter({ products = [] }: { products?: any[] }) {
-  const masterCategories = ['All', 'Indian Sweets', 'Mithai Boxes', 'Bakery Items', 'Cookies & Biscuits', 'Puffs & Savouries', 'Gift Hampers'];
+  const masterCategories = [
+    'All',
+    ...SWEET_CATEGORIES,
+    'Farsan',
+    'Cookies',
+  ];
   const productCategories = Array.from(new Set(products.map(p => p.category).filter(Boolean)));
   const filterCategories = ['All', ...Array.from(new Set([...masterCategories.slice(1), ...productCategories]))];
 
   const [activeCategory, setActiveCategory] = useState(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
-      return params.get('category') || 'All';
+      const rawCat = params.get('category') || 'All';
+      return CATEGORY_ALIASES[rawCat] || rawCat;
     }
     return 'All';
   });
@@ -20,7 +46,10 @@ export default function ShopFilter({ products = [] }: { products?: any[] }) {
 
   // Filter logic
   const filteredProducts = products.filter(product => {
-    const matchesCategory = activeCategory === 'All' || product.category === activeCategory;
+    const matchesCategory =
+      activeCategory === 'All' ||
+      (activeCategory === 'Indian Sweets' && SWEET_CATEGORIES.includes(product.category)) ||
+      product.category === activeCategory;
     const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
@@ -133,7 +162,14 @@ export default function ShopFilter({ products = [] }: { products?: any[] }) {
                 </div>
                 <div className="flex flex-col p-2 lg:p-[12px] grow">
                   <h3 className="font-body text-[11px] lg:text-[13px] font-semibold text-brand-dark mb-1 leading-tight">{product.name}</h3>
-                  <p className="font-body text-[11px] lg:text-[13px] font-semibold text-brand-dark mb-1.5 lg:mb-2">{product.price}</p>
+                  <p className="font-body text-[11px] lg:text-[13px] font-semibold text-brand-dark mb-1.5 lg:mb-2">
+                    {product.price}
+                    {product.weight && (
+                      <span className="text-[9px] lg:text-[11px] font-normal text-text-secondary ml-1">
+                        / {product.weight}
+                      </span>
+                    )}
+                  </p>
                   {product.rating ? (
                     <div className="flex items-center gap-1 mb-auto pb-2">
                       <Star className="w-[10px] h-[10px] lg:w-[12px] lg:h-[12px] text-brand-gold fill-brand-gold" strokeWidth={1} />
@@ -152,7 +188,7 @@ export default function ShopFilter({ products = [] }: { products?: any[] }) {
                           name: product.name,
                           price: parsePrice(product.price),
                           quantity: 1,
-                          weight: product.weight || 'Standard',
+                          weight: product.weight || '500 g',
                           image: product.image
                         });
                         import('../../store/toast').then(({ addToast }) => {
