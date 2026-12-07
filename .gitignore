@@ -16,9 +16,19 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+.env*.local
 
-# macOS-specific files
+# macOS / Windows specific files
 .DS_Store
+Thumbs.db
 
 # jetbrains setting folder
 .idea/
+
+# large archives & raw photography assets (managed in Sanity CMS)
+*.rar
+public/Mithera _ Box Images/
+public/Mithera _ PLate Images/
+
+# local agent / tooling config
+anti-slop/
