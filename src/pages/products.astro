@@ -1,8 +1,16 @@
 ---
+import { sanityClient, urlFor } from '../lib/sanity';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from '../components/Footer.astro';
 import ProductsShowcase from '../components/react/ProductsShowcase';
 import CtaSection from '../components/CtaSection.astro';
+
+const homeData = await sanityClient.fetch(`*[_type == "homePage"][0]{ ctaSection }`);
+const ctaSection = homeData?.ctaSection ? {
+  ...homeData.ctaSection,
+  leftImage: urlFor(homeData.ctaSection.leftImage),
+  rightImage: urlFor(homeData.ctaSection.rightImage),
+} : undefined;
 ---
 
 <BaseLayout title="Our Products | Mithera Bakery & Patisserie">
@@ -20,7 +28,7 @@ import CtaSection from '../components/CtaSection.astro';
       </ProductsShowcase>
     </div>
 
-    <CtaSection />
+    <CtaSection data={ctaSection} />
   </main>
 
   <Footer />

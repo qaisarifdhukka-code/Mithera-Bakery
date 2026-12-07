@@ -5,7 +5,7 @@ export const sanityClient = createClient({
   projectId: 'g6rnivvz',
   dataset: 'production',
   apiVersion: '2024-01-01',
-  useCdn: true,
+  useCdn: import.meta.env.PROD,
 });
 
 const builder = imageUrlBuilder(sanityClient);
