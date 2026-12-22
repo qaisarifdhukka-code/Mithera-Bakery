@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.mitherasweets.com" }],
+      "destination": "https://mitherasweets.com/:path*",
+      "permanent": true
+    },
+    { "source": "/story", "destination": "/our-story", "permanent": true },
+    { "source": "/products", "destination": "/shop", "permanent": true },
+    { "source": "/refund-policy", "destination": "/cancellation-and-refund-policy", "permanent": true },
+    { "source": "/shipping-policy", "destination": "/shipping-and-delivery-policy", "permanent": true }
+  ]
+}

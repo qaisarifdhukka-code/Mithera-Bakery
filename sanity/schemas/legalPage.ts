@@ -52,6 +52,11 @@ export const legalPageSchema = {
       type: 'text',
       rows: 4,
     },
+    {
+      name: 'seo',
+      title: 'SEO Settings',
+      type: 'seo',
+    },
   ],
   preview: {
     select: { title: 'title', subtitle: 'slug.current' },

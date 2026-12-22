@@ -1,0 +1,10 @@
+# WWW to Non-WWW & HTTPS 301 Redirects
+http://mitherasweets.com/* https://mitherasweets.com/:splat 301!
+http://www.mitherasweets.com/* https://mitherasweets.com/:splat 301!
+https://www.mitherasweets.com/* https://mitherasweets.com/:splat 301!
+
+# Legacy / Duplicate URL 301 Redirects
+/story /our-story 301
+/products /shop 301
+/refund-policy /cancellation-and-refund-policy 301
+/shipping-policy /shipping-and-delivery-policy 301

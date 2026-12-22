@@ -15,47 +15,126 @@ import AnnouncementBar from '../components/AnnouncementBar.astro';
 import Navbar from '../components/Navbar.astro';
 import FloatingContactBar from '../components/react/FloatingContactBar';
 
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
 interface Props {
   title: string;
   description?: string;
-  schemaJson?: string;
+  canonicalUrl?: string;
+  noindex?: boolean;
+  ogImage?: string;
+  ogType?: string;
+  schemaJson?: string | string[];
+  breadcrumbs?: BreadcrumbItem[];
 }
 
+const SITE_URL = 'https://mitherasweets.com';
 const { 
   title, 
   description = "Mithera – Premium Indian sweets, freshly baked goods, cookies, gift hampers & more. Traditional flavours with modern craftsmanship, delivered to your door.",
-  schemaJson
+  canonicalUrl,
+  noindex = false,
+  ogImage = `${SITE_URL}/images/LOGO.png`,
+  ogType = 'website',
+  schemaJson,
+  breadcrumbs
 } = Astro.props;
+
+const resolvedCanonical = canonicalUrl
+  ? (canonicalUrl.startsWith('http') ? canonicalUrl : `${SITE_URL}${canonicalUrl.startsWith('/') ? '' : '/'}${canonicalUrl}`)
+  : `${SITE_URL}${Astro.url.pathname}`;
+
+const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
+
+const organizationSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Mithera Sweets",
+  "url": SITE_URL,
+  "logo": `${SITE_URL}/images/LOGO.png`,
+  "image": `${SITE_URL}/images/LOGO.png`,
+  "telephone": "+91-9930309063",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kandivali, Mumbai",
+    "addressRegion": "Maharashtra",
+    "addressCountry": "IN"
+  },
+  "sameAs": [
+    "https://www.instagram.com/mitherasweets/"
+  ]
+});
+
+const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0
+  ? JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": breadcrumbs.map((b, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "name": b.name,
+        "item": b.url.startsWith('http') ? b.url : `${SITE_URL}${b.url.startsWith('/') ? '' : '/'}${b.url}`
+      }))
+    })
+  : null;
+
+const extraSchemas = Array.isArray(schemaJson) ? schemaJson : (schemaJson ? [schemaJson] : []);
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXC5DJ52"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <!-- End Google Tag Manager -->
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="keywords" content="Indian sweets, bakery, mithai, gift hampers, cookies, croissants, Mithera, Mumbai bakery, Kandivali" />
     <meta name="author" content="Mithera Sweets" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <meta name="theme-color" content="#3D2418" />
+    <link rel="canonical" href={resolvedCanonical} />
     
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Mithera Sweets" />
+    <meta property="og:url" content={resolvedCanonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={resolvedOgImage} />
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={resolvedCanonical} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={resolvedOgImage} />
 
     <link rel="icon" type="image/png" href="/images/LOGO.png" />
     <title>{title}</title>
 
-    {schemaJson && (
-      <script type="application/ld+json" set:html={schemaJson} />
+    <script type="application/ld+json" set:html={organizationSchema} />
+    {breadcrumbSchema && (
+      <script type="application/ld+json" set:html={breadcrumbSchema} />
     )}
+    {extraSchemas.map((s) => (
+      <script type="application/ld+json" set:html={s} />
+    ))}
   </head>
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NXC5DJ52" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <AnnouncementBar />
     <Navbar />
     <slot />

@@ -159,6 +159,17 @@ export const productSchema = {
       type: 'text',
       rows: 4,
     },
+    {
+      name: 'imageAlt',
+      title: 'Product Image ALT Text',
+      type: 'string',
+      description: 'Descriptive ALT text for the main product image (SEO & accessibility)',
+    },
+    {
+      name: 'seo',
+      title: 'Advanced SEO Settings (Canonical, Noindex, OG Image)',
+      type: 'seo',
+    },
   ],
   preview: {
     select: { title: 'name', subtitle: 'category', media: 'image' },

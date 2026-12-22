@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import { sanityClient, urlFor } from '../../lib/sanity';
+
+let posts: any[] = [];
+try {
+  posts = await sanityClient.fetch(`
+    *[_type == "blogPost"] | order(publishedAt desc) {
+      title,
+      "slug": slug.current,
+      publishedAt,
+      excerpt,
+      mainImage {
+        ...,
+        alt
+      }
+    }
+  `);
+} catch {
+  posts = [];
+}
+---
+
+<BaseLayout
+  title="Blog | Mithera Sweets & Bakery"
+  description="Stories, recipes, festive gifting guides, and behind-the-scenes from Mithera Sweets & Bakery."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Blog', url: '/blog' }
+  ]}
+>
+  <main class="min-h-screen py-16 bg-cream">
+    <div class="container px-4 max-w-6xl mx-auto">
+      <h1 class="font-display text-4xl md:text-5xl text-cocoa mb-4 text-center">Mithera Journal</h1>
+      <p class="font-body text-text-muted text-center max-w-2xl mx-auto mb-12">
+        Stories of heritage Indian sweets, artisanal baking, festive gifting, and culinary craft.
+      </p>
+
+      {posts.length === 0 ? (
+        <div class="text-center py-16 bg-white/60 rounded-2xl border border-cocoa/10">
+          <p class="font-body text-text-muted">New stories are coming soon. Stay tuned!</p>
+        </div>
+      ) : (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {posts.map((post) => (
+            <a href={`/blog/${post.slug}`} class="group bg-white rounded-2xl overflow-hidden border border-cocoa/10 shadow-sm hover:shadow-md transition-all">
+              {post.mainImage && (
+                <div class="aspect-[16/10] overflow-hidden">
+                  <img
+                    src={urlFor(post.mainImage)}
+                    alt={post.mainImage.alt || post.title}
+                    loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+              )}
+              <div class="p-6">
+                {post.publishedAt && (
+                  <time class="text-xs font-body text-text-muted uppercase tracking-wider">
+                    {new Date(post.publishedAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' })}
+                  </time>
+                )}
+                <h2 class="font-display text-xl text-cocoa mt-2 mb-2 group-hover:text-gold transition-colors">
+                  {post.title}
+                </h2>
+                {post.excerpt && (
+                  <p class="font-body text-sm text-text-muted line-clamp-3">{post.excerpt}</p>
+                )}
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

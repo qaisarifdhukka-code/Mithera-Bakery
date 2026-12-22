@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import { sanityClient, urlFor } from '../../lib/sanity';
+
+export async function getStaticPaths() {
+  let posts: any[] = [];
+  try {
+    posts = await sanityClient.fetch(`
+      *[_type == "blogPost" && defined(slug.current)] {
+        title,
+        "slug": slug.current,
+        publishedAt,
+        author,
+        excerpt,
+        mainImage {
+          ...,
+          alt
+        },
+        body,
+        seo {
+          metaTitle,
+          metaDescription,
+          canonicalUrl,
+          noindex,
+          ogImage
+        }
+      }
+    `);
+  } catch {
+    posts = [];
+  }
+
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const ogImage = post.seo?.ogImage ? urlFor(post.seo.ogImage) : (post.mainImage ? urlFor(post.mainImage) : undefined);
+
+const articleSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": post.title,
+  "description": post.seo?.metaDescription || post.excerpt || '',
+  "image": ogImage ? [ogImage] : [],
+  "datePublished": post.publishedAt,
+  "author": {
+    "@type": "Person",
+    "name": post.author || "Mithera Sweets"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mithera Sweets",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://mitherasweets.com/images/LOGO.png"
+    }
+  }
+});
+---
+
+<BaseLayout
+  title={post.seo?.metaTitle || `${post.title} | Mithera Sweets & Bakery`}
+  description={post.seo?.metaDescription || post.excerpt || ''}
+  canonicalUrl={post.seo?.canonicalUrl}
+  noindex={post.seo?.noindex || false}
+  ogImage={ogImage}
+  ogType="article"
+  schemaJson={articleSchema}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Blog', url: '/blog' },
+    { name: post.title, url: `/blog/${post.slug}` }
+  ]}
+>
+  <main class="min-h-screen py-16 bg-cream">
+    <article class="container px-4 max-w-3xl mx-auto">
+      <header class="mb-8">
+        <a href="/blog" class="text-sm font-body text-gold hover:underline mb-4 inline-block">← Back to Blog</a>
+        <h1 class="font-display text-3xl md:text-5xl text-cocoa mb-4">{post.title}</h1>
+        <div class="flex items-center gap-3 text-sm font-body text-text-muted">
+          <span>{post.author || 'Mithera Sweets'}</span>
+          {post.publishedAt && (
+            <>
+              <span>•</span>
+              <time>{new Date(post.publishedAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+            </>
+          )}
+        </div>
+      </header>
+
+      {post.mainImage && (
+        <img
+          src={urlFor(post.mainImage)}
+          alt={post.mainImage.alt || post.title}
+          class="w-full rounded-2xl mb-10 object-cover max-h-[460px]"
+        />
+      )}
+
+      <div class="prose prose-lg max-w-none font-body text-cocoa/90 space-y-4">
+        {(post.body || []).map((block: any) => {
+          if (block._type === 'block') {
+            const text = (block.children || []).map((c: any) => c.text).join('');
+            if (block.style === 'h2') return <h2 class="font-display text-2xl text-cocoa mt-8 mb-3">{text}</h2>;
+            if (block.style === 'h3') return <h3 class="font-display text-xl text-cocoa mt-6 mb-2">{text}</h3>;
+            return <p class="leading-relaxed">{text}</p>;
+          }
+          if (block._type === 'image') {
+            return (
+              <img
+                src={urlFor(block)}
+                alt={block.alt || post.title}
+                loading="lazy"
+                class="w-full rounded-xl my-6"
+              />
+            );
+          }
+          return null;
+        })}
+      </div>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>

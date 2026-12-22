@@ -29,7 +29,15 @@ export async function getStaticPaths() {
       faqs,
       seoTitle,
       seoDescription,
-      schemaJson
+      schemaJson,
+      imageAlt,
+      seo {
+        metaTitle,
+        metaDescription,
+        canonicalUrl,
+        noindex,
+        ogImage
+      }
     }
   `);
 
@@ -50,8 +58,12 @@ export async function getStaticPaths() {
     storageInstructions: p.storageInstructions || 'Store in a cool, dry place away from direct sunlight. Once opened, keep in an airtight container and consume within 3-4 days for optimal freshness.',
     description: p.description || '',
     faqs: p.faqs || [],
-    seoTitle: p.seoTitle,
-    seoDescription: p.seoDescription,
+    seoTitle: p.seo?.metaTitle || p.seoTitle,
+    seoDescription: p.seo?.metaDescription || p.seoDescription,
+    canonicalUrl: p.seo?.canonicalUrl,
+    noindex: p.seo?.noindex || false,
+    ogImage: p.seo?.ogImage ? urlFor(p.seo.ogImage) : undefined,
+    imageAlt: p.imageAlt || p.name,
     schemaJson: p.schemaJson,
   }));
 
@@ -105,7 +117,16 @@ const schemaJson = product.schemaJson || defaultSchema;
 <BaseLayout 
   title={product.seoTitle || `${product.name} | Mithera Sweets & Bakery`}
   description={product.seoDescription || product.description.slice(0, 160)}
+  canonicalUrl={product.canonicalUrl}
+  noindex={product.noindex}
+  ogImage={product.ogImage || product.image}
+  ogType="product"
   schemaJson={schemaJson}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Shop', url: '/shop' },
+    { name: product.name, url: `/product/${product.slug}` }
+  ]}
 >
 
   <main class="min-h-screen pb-20 pt-6 lg:pt-10 bg-cream">
