@@ -45,13 +45,13 @@ export default function SocialVideoSection({ data }: SocialVideoSectionProps) {
     },
     {
       title: 'Golden Crispy Sourdough & Laminated Butter Croissants',
-      image: '/images/products/Butter croissant.png',
+      image: '/images/promo/promo_bakery_basket.jpg',
       postUrl: instagramUrl,
       views: '18.1K'
     },
     {
       title: 'Festive Luxury Gifting Boxes Assembled Fresh Everyday',
-      image: '/images/products/Signature sweet box.png',
+      image: '/images/promo/promo_gift_hamper.jpg',
       postUrl: instagramUrl,
       views: '9.8K'
     },

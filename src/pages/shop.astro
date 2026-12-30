@@ -3,6 +3,7 @@ import { sanityClient, urlFor, getStableProductId } from '../lib/sanity';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from '../components/Footer.astro';
 import ShopFilter from '../components/react/ShopFilter';
+import { localMainImages } from '../data/localBoxImages';
 
 const rawProducts = await sanityClient.fetch(`
   *[_type == "product"] | order(name asc) {
@@ -27,7 +28,7 @@ const allProducts = rawProducts.map((p: any) => ({
   price: p.price,
   rating: p.rating,
   reviews: p.reviews,
-  image: urlFor(p.image) || '/images/placeholder.png',
+  image: urlFor(p.image) || localMainImages[p.slug] || '/images/placeholder.png',
   category: p.category,
   weight: p.weight || '500 g',
   ingredients: p.ingredients || [],

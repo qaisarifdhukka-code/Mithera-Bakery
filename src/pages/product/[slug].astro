@@ -6,6 +6,7 @@ import ProductActions from '../../components/react/ProductActions';
 import { ChevronRight, Star, Heart, Share2, Truck, ShieldCheck, Plus, Sparkles, CheckCircle, ArrowRight } from 'lucide-react';
 import WishlistButton from '../../components/react/WishlistButton';
 import AddToCartButton from '../../components/react/AddToCartButton';
+import { localBoxImages, localMainImages } from '../../data/localBoxImages';
 
 export async function getStaticPaths() {
   const { sanityClient, urlFor, getStableProductId } = await import('../../lib/sanity');
@@ -48,8 +49,11 @@ export async function getStaticPaths() {
     price: p.price,
     rating: p.rating || '',
     reviews: p.reviews || '',
-    image: urlFor(p.image) || '/images/placeholder.png',
-    gallery: (p.images || []).map((img: any) => urlFor(img)).filter(Boolean),
+    image: urlFor(p.image) || localMainImages[p.slug] || '/images/placeholder.png',
+    gallery: [
+      ...(p.images || []).map((img: any) => urlFor(img)).filter(Boolean),
+      ...(localBoxImages[p.slug] || []),
+    ],
     category: p.category,
     weight: p.weight || '500 g',
     variants: p.variants || [],
@@ -147,7 +151,7 @@ const schemaJson = product.schemaJson || defaultSchema;
       <div class="flex flex-col lg:flex-row gap-10 lg:gap-14 bg-white p-6 sm:p-8 lg:p-10 rounded-2xl shadow-sm border border-brand-warm/15">
         
         {/* Left: Product Images */}
-        <div class="w-full lg:w-1/2 relative lg:sticky lg:top-28 h-max">
+        <div class="w-full lg:w-1/2 relative lg:sticky lg:top-32 h-max">
           <div class="w-full aspect-square bg-cream rounded-2xl overflow-hidden relative group shadow-sm border border-brand-warm/10">
             <div class="absolute top-4 right-4 flex flex-col gap-2.5 z-10">
               <div class="scale-110">
@@ -158,19 +162,19 @@ const schemaJson = product.schemaJson || defaultSchema;
               id="main-product-image"
               src={product.image} 
               alt={product.name} 
-              class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
             />
           </div>
 
           {/* Optional Gallery Thumbnails */}
           {product.gallery && product.gallery.length > 0 && (
             <div class="flex gap-3 mt-4 overflow-x-auto pb-2" id="product-gallery-thumbs">
-              <button type="button" data-src={product.image} class="gallery-thumb w-16 h-16 rounded-lg overflow-hidden border-2 border-brand-dark cursor-pointer shrink-0 p-0 bg-transparent">
-                <img src={product.image} alt={product.name} class="w-full h-full object-cover" />
+              <button type="button" data-src={product.image} class="gallery-thumb w-16 h-16 rounded-lg overflow-hidden border-2 border-brand-dark cursor-pointer shrink-0 p-0 bg-cream">
+                <img src={product.image} alt={product.name} class="w-full h-full object-cover object-center" />
               </button>
               {product.gallery.map((thumb: string, idx: number) => (
-                <button type="button" data-src={thumb} class="gallery-thumb w-16 h-16 rounded-lg overflow-hidden border border-brand-dark/20 cursor-pointer shrink-0 hover:border-brand-dark transition-colors p-0 bg-transparent">
-                  <img src={thumb} alt={`${product.name} shot ${idx + 1}`} class="w-full h-full object-cover" />
+                <button type="button" data-src={thumb} class="gallery-thumb w-16 h-16 rounded-lg overflow-hidden border border-brand-dark/20 cursor-pointer shrink-0 hover:border-brand-dark transition-colors p-0 bg-cream">
+                  <img src={thumb} alt={`${product.name} shot ${idx + 1}`} class="w-full h-full object-cover object-center" />
                 </button>
               ))}
             </div>
@@ -378,12 +382,46 @@ const schemaJson = product.schemaJson || defaultSchema;
     }, { root: null, rootMargin: "0px", threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+    const applyFitFromDimensions = (img: HTMLImageElement, width: number, height: number, paddingClass: string) => {
+      if (!width || !height) return;
+      const ratio = width / height;
+      const isNonSquare = Math.abs(ratio - 1) > 0.15;
+      if (isNonSquare) {
+        img.classList.remove('object-cover');
+        img.classList.add('object-contain', paddingClass);
+      } else {
+        img.classList.remove('object-contain', paddingClass);
+        img.classList.add('object-cover');
+      }
+    };
+
+    const applyImageFit = (img: HTMLImageElement, paddingClass: string) => {
+      const update = () => applyFitFromDimensions(img, img.naturalWidth, img.naturalHeight, paddingClass);
+      if (img.complete && img.naturalWidth) {
+        update();
+      }
+      img.addEventListener('load', update);
+    };
+
     const mainImg = document.getElementById('main-product-image') as HTMLImageElement | null;
+    if (mainImg) {
+      applyImageFit(mainImg, 'p-6');
+    }
+
     const thumbs = document.querySelectorAll('.gallery-thumb');
     thumbs.forEach(btn => {
+      const thumbImg = btn.querySelector('img') as HTMLImageElement | null;
+      if (thumbImg) {
+        applyImageFit(thumbImg, 'p-1');
+      }
       btn.addEventListener('click', () => {
         const nextSrc = btn.getAttribute('data-src');
-        if (mainImg && nextSrc) mainImg.src = nextSrc;
+        if (mainImg && nextSrc) {
+          if (thumbImg && thumbImg.naturalWidth && thumbImg.naturalHeight) {
+            applyFitFromDimensions(mainImg, thumbImg.naturalWidth, thumbImg.naturalHeight, 'p-6');
+          }
+          mainImg.src = nextSrc;
+        }
         thumbs.forEach(t => {
           t.classList.remove('border-2', 'border-brand-dark');
           t.classList.add('border', 'border-brand-dark/20');
